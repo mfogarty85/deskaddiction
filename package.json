@@ -1,0 +1,25 @@
+{
+  "name": "deskaddiction",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "postinstall": "node -e \"const fs=require('fs');const f='node_modules/astro/astro.js';let c=fs.readFileSync(f,'utf8');c=c.replace('>=18.14.1','>=18.12.0');fs.writeFileSync(f,c);\""
+  },
+  "dependencies": {
+    "astro": "4.4.15",
+    "@astrojs/mdx": "2.3.1",
+    "@astrojs/sitemap": "3.1.6",
+    "@astrojs/tailwind": "5.1.2",
+    "tailwindcss": "^3.4.0",
+    "sharp": "^0.33.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@tailwindcss/typography": "^0.5.15"
+  }
+}

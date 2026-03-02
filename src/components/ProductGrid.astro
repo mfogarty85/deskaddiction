@@ -1,0 +1,39 @@
+---
+import GearCard from './GearCard.astro';
+
+interface GearItem {
+  slug: string;
+  data: {
+    title: string;
+    heroImage: string;
+    category: string;
+    priceAUD: number;
+    rating: number;
+    amazonAsin: string;
+    bestFor: string;
+  };
+}
+
+interface Props {
+  items: GearItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+  {
+    items.map((item) => (
+      <GearCard
+        title={item.data.title}
+        slug={item.slug}
+        heroImage={item.data.heroImage}
+        category={item.data.category}
+        priceAUD={item.data.priceAUD}
+        rating={item.data.rating}
+        amazonAsin={item.data.amazonAsin}
+        bestFor={item.data.bestFor}
+      />
+    ))
+  }
+</div>

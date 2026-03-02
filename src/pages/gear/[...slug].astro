@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { buildAmazonUrl } from '../../utils/affiliate';
+import { generateProductSchema } from '../../utils/seo';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const gear = await getCollection('gear');
+  return gear.map((item) => ({
+    params: { slug: item.slug },
+    props: item,
+  }));
+}
+
+const item = Astro.props;
+const { Content } = await item.render();
+
+const productSchema = generateProductSchema({
+  name: item.data.title,
+  description: item.data.description,
+  image: item.data.heroImage,
+  priceAUD: item.data.priceAUD,
+  rating: item.data.rating,
+  asin: item.data.amazonAsin,
+});
+
+const stars = Array.from({ length: 5 }, (_, i) => i < Math.round(item.data.rating));
+const amazonUrl = buildAmazonUrl(item.data.amazonAsin);
+---
+
+<BaseLayout
+  title={item.data.title}
+  description={item.data.description}
+  image={item.data.heroImage}
+  type="product"
+  jsonLd={productSchema}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-4">
+      <a href={`/gear/${item.data.category}`} class="text-text-dim hover:text-volt text-sm transition-colors capitalize">
+        &larr; {item.data.category}
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+      <!-- Image -->
+      <div class="relative">
+        <img
+          src={item.data.heroImage}
+          alt={item.data.title}
+          class="w-full rounded-xl border border-border"
+        />
+      </div>
+
+      <!-- Details -->
+      <div>
+        <span class="text-xs font-medium px-3 py-1 rounded-full bg-ice/20 text-ice capitalize inline-block mb-4">
+          {item.data.category}
+        </span>
+        <h1 class="font-display text-3xl md:text-4xl font-bold text-text-primary mb-4">
+          {item.data.title}
+        </h1>
+        <p class="text-text-secondary text-lg mb-4">{item.data.description}</p>
+
+        <!-- Rating -->
+        <div class="flex items-center gap-2 mb-6">
+          <div class="flex gap-0.5">
+            {stars.map((filled) => (
+              <svg class={`w-5 h-5 ${filled ? 'text-volt' : 'text-border'}`} fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+              </svg>
+            ))}
+          </div>
+          <span class="text-text-secondary font-mono">{item.data.rating.toFixed(1)} / 5.0</span>
+        </div>
+
+        {item.data.bestFor && (
+          <p class="text-text-secondary text-sm mb-6 italic">
+            <span class="text-volt font-medium">Best for:</span> {item.data.bestFor}
+          </p>
+        )}
+
+        <!-- Price & CTA -->
+        <div class="flex items-center gap-6 mb-8">
+          <span class="font-mono text-3xl font-bold text-volt">${item.data.priceAUD} AUD</span>
+        </div>
+        <a
+          href={amazonUrl}
+          target="_blank"
+          rel="nofollow sponsored"
+          class="inline-flex items-center px-8 py-3 rounded-lg bg-volt text-void font-display font-semibold text-base hover:bg-volt-dim transition-colors"
+        >
+          Buy on Amazon AU &rarr;
+        </a>
+
+        <!-- Pros / Cons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10">
+          <div>
+            <h3 class="font-display font-semibold text-text-primary mb-3">Pros</h3>
+            <ul class="space-y-2">
+              {item.data.proscons.pros.map((pro) => (
+                <li class="flex items-start gap-2 text-text-secondary text-sm">
+                  <span class="text-volt mt-0.5 flex-shrink-0">+</span>
+                  <span>{pro}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 class="font-display font-semibold text-text-primary mb-3">Cons</h3>
+            <ul class="space-y-2">
+              {item.data.proscons.cons.map((con) => (
+                <li class="flex items-start gap-2 text-text-secondary text-sm">
+                  <span class="text-ember mt-0.5 flex-shrink-0">-</span>
+                  <span>{con}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Specs Table -->
+    <div class="mb-16">
+      <h2 class="font-display text-2xl font-bold text-text-primary mb-6">Specifications</h2>
+      <div class="bg-surface border border-border rounded-xl overflow-hidden">
+        {Object.entries(item.data.specs).map(([key, value], i) => (
+          <div class={`flex ${i > 0 ? 'border-t border-border' : ''}`}>
+            <div class="w-1/3 px-6 py-3 text-text-dim text-sm font-medium bg-surface-hover/50">{key}</div>
+            <div class="w-2/3 px-6 py-3 text-text-secondary text-sm">{value}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Review Content -->
+    <div class="max-w-4xl">
+      <h2 class="font-display text-2xl font-bold text-text-primary mb-6">Our Review</h2>
+      <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-text-primary prose-p:text-text-secondary prose-a:text-volt prose-strong:text-text-primary">
+        <Content />
+      </div>
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="mt-16 p-8 bg-surface border border-border rounded-xl text-center">
+      <h3 class="font-display text-xl font-bold text-text-primary mb-2">
+        Convinced? Grab the {item.data.title}
+      </h3>
+      <p class="text-text-secondary text-sm mb-6">
+        Prices and availability may vary. Links may earn us a commission.
+      </p>
+      <a
+        href={amazonUrl}
+        target="_blank"
+        rel="nofollow sponsored"
+        class="inline-flex items-center px-8 py-3 rounded-lg bg-volt text-void font-display font-semibold text-base hover:bg-volt-dim transition-colors"
+      >
+        Buy on Amazon AU — ${item.data.priceAUD} AUD
+      </a>
+    </div>
+  </div>
+</BaseLayout>

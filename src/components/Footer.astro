@@ -1,0 +1,88 @@
+---
+const currentYear = new Date().getFullYear();
+
+const footerLinks = {
+  explore: [
+    { href: '/setups', label: 'Desk Setups' },
+    { href: '/gear', label: 'Gear Reviews' },
+    { href: '/blog', label: 'Blog' },
+  ],
+  info: [
+    { href: '/about', label: 'About' },
+    { href: '/about#affiliate-disclosure', label: 'Affiliate Disclosure' },
+  ],
+};
+---
+
+<footer class="bg-surface border-t border-border mt-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+      <!-- Brand -->
+      <div>
+        <a href="/" class="font-display text-xl font-bold tracking-tight">
+          <span class="text-text-primary">DESK</span><span class="text-volt">ADDICTION</span>
+        </a>
+        <p class="mt-3 text-text-secondary text-sm leading-relaxed">
+          Australian desk setup inspiration and gear reviews. Helping you build a workspace you
+          actually want to sit at.
+        </p>
+      </div>
+
+      <!-- Explore -->
+      <div>
+        <h3 class="font-display font-semibold text-text-primary mb-3">Explore</h3>
+        <ul class="space-y-2">
+          {
+            footerLinks.explore.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-text-secondary hover:text-volt transition-colors text-sm"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Info -->
+      <div>
+        <h3 class="font-display font-semibold text-text-primary mb-3">Info</h3>
+        <ul class="space-y-2">
+          {
+            footerLinks.info.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-text-secondary hover:text-volt transition-colors text-sm"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- Affiliate Disclaimer -->
+    <div class="border-t border-border pt-8 mt-8">
+      <p class="text-text-dim text-xs leading-relaxed mb-4">
+        <strong class="text-text-secondary">Affiliate Disclosure:</strong> DeskAddiction is a participant
+        in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide
+        a means for sites to earn advertising fees by advertising and linking to Amazon.com.au. When you
+        click on links to products on this site and make a purchase, we may earn a small commission at
+        no extra cost to you. This helps us keep creating content. We only recommend products we genuinely
+        believe in.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-text-dim text-xs">
+          &copy; {currentYear} DeskAddiction. All rights reserved.
+        </p>
+        <p class="text-text-dim text-xs">Made with &#9749; in Australia</p>
+      </div>
+    </div>
+  </div>
+</footer>

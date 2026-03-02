@@ -1,0 +1,21 @@
+---
+import { buildAmazonUrl } from '../utils/affiliate';
+
+interface Props {
+  asin: string;
+  text: string;
+  class?: string;
+}
+
+const { asin, text, class: className = '' } = Astro.props;
+const url = buildAmazonUrl(asin);
+---
+
+<a
+  href={url}
+  target="_blank"
+  rel="nofollow sponsored"
+  class={className}
+>
+  {text}
+</a>

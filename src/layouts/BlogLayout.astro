@@ -1,0 +1,78 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { generateArticleSchema } from '../utils/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  heroImage: string;
+  date: Date;
+  updatedDate?: Date;
+  category: string;
+}
+
+const { title, description, heroImage, date, updatedDate, category } = Astro.props;
+
+const formattedDate = date.toLocaleDateString('en-AU', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const formattedUpdated = updatedDate?.toLocaleDateString('en-AU', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+// Estimate reading time from slot content (rough)
+const articleSchema = generateArticleSchema({
+  title,
+  description,
+  date,
+  updatedDate,
+  image: heroImage,
+  url: Astro.url.href,
+});
+
+const categoryColours: Record<string, string> = {
+  guides: 'bg-volt/20 text-volt',
+  comparisons: 'bg-ice/20 text-ice',
+  news: 'bg-ember/20 text-ember',
+  tips: 'bg-purple-500/20 text-purple-400',
+};
+
+const badgeClass = categoryColours[category] || 'bg-volt/20 text-volt';
+---
+
+<BaseLayout title={title} description={description} image={heroImage} type="article" jsonLd={articleSchema}>
+  <article>
+    <!-- Header -->
+    <div class="relative h-[40vh] min-h-[350px]">
+      <img src={heroImage} alt={title} class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-t from-void via-void/60 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-8 max-w-4xl mx-auto">
+        <span class={`text-xs font-medium px-3 py-1 rounded-full ${badgeClass} capitalize inline-block mb-4`}>
+          {category}
+        </span>
+        <h1 class="font-display text-3xl md:text-4xl font-bold text-text-primary mb-3">{title}</h1>
+        <div class="flex items-center gap-3 text-text-secondary text-sm">
+          <time datetime={date.toISOString()}>{formattedDate}</time>
+          {formattedUpdated && (
+            <>
+              <span>&middot;</span>
+              <span>Updated {formattedUpdated}</span>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="prose prose-invert prose-lg max-w-none prose-headings:font-display prose-headings:text-text-primary prose-p:text-text-secondary prose-a:text-volt hover:prose-a:text-volt-dim prose-strong:text-text-primary prose-code:text-ice prose-code:bg-surface prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:font-mono prose-blockquote:border-volt prose-blockquote:text-text-secondary prose-li:text-text-secondary">
+        <slot />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

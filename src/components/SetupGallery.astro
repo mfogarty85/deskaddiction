@@ -1,0 +1,93 @@
+---
+import SetupCard from './SetupCard.astro';
+
+interface SetupItem {
+  slug: string;
+  data: {
+    title: string;
+    heroImage: string;
+    style: string;
+    budget: string;
+    estimatedCostAUD: number;
+    tags: string[];
+  };
+}
+
+interface Props {
+  items: SetupItem[];
+  styles?: string[];
+}
+
+const { items, styles = [] } = Astro.props;
+
+const allStyles = styles.length > 0 ? styles : [...new Set(items.map((i) => i.data.style))];
+---
+
+<div>
+  <!-- Filter Bar -->
+  <div class="flex flex-wrap gap-2 mb-8" id="filter-bar">
+    <button
+      data-filter="all"
+      class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-volt bg-volt/10 text-volt transition-all duration-200"
+    >
+      All
+    </button>
+    {
+      allStyles.map((style) => (
+        <button
+          data-filter={style}
+          class="filter-btn text-xs font-medium px-4 py-2 rounded-full border border-border text-text-secondary hover:border-volt/30 hover:text-volt transition-all duration-200 capitalize"
+        >
+          {style}
+        </button>
+      ))
+    }
+  </div>
+
+  <!-- Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="setup-grid">
+    {
+      items.map((item) => (
+        <div data-style={item.data.style} class="setup-item">
+          <SetupCard
+            title={item.data.title}
+            slug={item.slug}
+            heroImage={item.data.heroImage}
+            style={item.data.style}
+            budget={item.data.budget}
+            estimatedCostAUD={item.data.estimatedCostAUD}
+          />
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll('.filter-btn');
+  const items = document.querySelectorAll('.setup-item');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = (btn as HTMLElement).dataset.filter;
+
+      // Update active button
+      buttons.forEach((b) => {
+        b.classList.remove('border-volt', 'bg-volt/10', 'text-volt');
+        b.classList.add('border-border', 'text-text-secondary');
+      });
+      btn.classList.add('border-volt', 'bg-volt/10', 'text-volt');
+      btn.classList.remove('border-border', 'text-text-secondary');
+
+      // Filter items
+      items.forEach((item) => {
+        const style = (item as HTMLElement).dataset.style;
+        if (filter === 'all' || style === filter) {
+          (item as HTMLElement).style.display = '';
+        } else {
+          (item as HTMLElement).style.display = 'none';
+        }
+      });
+    });
+  });
+</script>

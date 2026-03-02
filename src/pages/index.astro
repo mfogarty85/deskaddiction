@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SetupCard from '../components/SetupCard.astro';
+import GearCard from '../components/GearCard.astro';
+import BlogCard from '../components/BlogCard.astro';
+import { getCollection } from 'astro:content';
+
+const allSetups = await getCollection('setups');
+const featuredSetups = allSetups
+  .filter((s) => s.data.featured)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const allGear = await getCollection('gear');
+const featuredGear = allGear
+  .filter((g) => g.data.featured)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 4);
+
+const allPosts = await getCollection('blog');
+const latestPosts = allPosts
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title="DeskAddiction"
+  description="Australian desk setup inspiration and gear reviews. Feed your desk addiction with curated setups, honest reviews, and expert guides."
+>
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-volt/5 via-transparent to-transparent"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36 relative">
+      <div class="max-w-3xl">
+        <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-bold leading-tight">
+          <span class="text-text-primary">Feed Your</span><br />
+          <span class="text-text-primary">Desk </span><span class="text-volt">Addiction</span>
+        </h1>
+        <p class="mt-6 text-text-secondary text-lg md:text-xl max-w-xl leading-relaxed">
+          Curated desk setups, honest gear reviews, and practical guides for building a workspace you
+          actually want to sit at. Based in Australia.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a
+            href="/setups"
+            class="inline-flex items-center px-6 py-3 rounded-lg bg-volt text-void font-display font-semibold text-sm hover:bg-volt-dim transition-colors"
+          >
+            Browse Setups
+          </a>
+          <a
+            href="/gear"
+            class="inline-flex items-center px-6 py-3 rounded-lg border border-border text-text-primary font-display font-semibold text-sm hover:border-volt/30 hover:text-volt transition-all"
+          >
+            Gear Reviews
+          </a>
+        </div>
+      </div>
+
+      <!-- Decorative element -->
+      <div
+        class="absolute -right-20 top-1/2 -translate-y-1/2 w-96 h-96 bg-volt/5 rounded-full blur-3xl hidden lg:block"
+      >
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Setups -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-text-primary">
+          Featured Setups
+        </h2>
+        <p class="mt-2 text-text-secondary">Handpicked desk setups that caught our eye</p>
+      </div>
+      <a
+        href="/setups"
+        class="text-volt hover:text-volt-dim text-sm font-medium transition-colors hidden sm:block"
+      >
+        View all &rarr;
+      </a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {
+        featuredSetups.map((setup) => (
+          <SetupCard
+            title={setup.data.title}
+            slug={setup.slug}
+            heroImage={setup.data.heroImage}
+            style={setup.data.style}
+            budget={setup.data.budget}
+            estimatedCostAUD={setup.data.estimatedCostAUD}
+          />
+        ))
+      }
+    </div>
+    <div class="mt-6 text-center sm:hidden">
+      <a href="/setups" class="text-volt hover:text-volt-dim text-sm font-medium transition-colors">
+        View all setups &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Gear -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-text-primary">Top Gear</h2>
+        <p class="mt-2 text-text-secondary">Products we've tested and genuinely recommend</p>
+      </div>
+      <a
+        href="/gear"
+        class="text-volt hover:text-volt-dim text-sm font-medium transition-colors hidden sm:block"
+      >
+        View all &rarr;
+      </a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {
+        featuredGear.map((item) => (
+          <GearCard
+            title={item.data.title}
+            slug={item.slug}
+            heroImage={item.data.heroImage}
+            category={item.data.category}
+            priceAUD={item.data.priceAUD}
+            rating={item.data.rating}
+            amazonAsin={item.data.amazonAsin}
+            bestFor={item.data.bestFor}
+          />
+        ))
+      }
+    </div>
+    <div class="mt-6 text-center sm:hidden">
+      <a href="/gear" class="text-volt hover:text-volt-dim text-sm font-medium transition-colors">
+        View all gear &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Latest Blog Posts -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="flex items-end justify-between mb-8">
+      <div>
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-text-primary">
+          Latest from the Blog
+        </h2>
+        <p class="mt-2 text-text-secondary">Guides, comparisons, and desk setup wisdom</p>
+      </div>
+      <a
+        href="/blog"
+        class="text-volt hover:text-volt-dim text-sm font-medium transition-colors hidden sm:block"
+      >
+        View all &rarr;
+      </a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {
+        latestPosts.map((post) => (
+          <BlogCard
+            title={post.data.title}
+            slug={post.slug}
+            description={post.data.description}
+            heroImage={post.data.heroImage}
+            date={post.data.date}
+            category={post.data.category}
+          />
+        ))
+      }
+    </div>
+    <div class="mt-6 text-center sm:hidden">
+      <a href="/blog" class="text-volt hover:text-volt-dim text-sm font-medium transition-colors">
+        View all posts &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div
+      class="bg-surface border border-border rounded-2xl p-8 md:p-12 text-center relative overflow-hidden"
+    >
+      <div class="absolute inset-0 bg-gradient-to-r from-volt/5 via-transparent to-ice/5"></div>
+      <div class="relative">
+        <h2 class="font-display text-2xl md:text-3xl font-bold text-text-primary">
+          Ready to upgrade your workspace?
+        </h2>
+        <p class="mt-3 text-text-secondary max-w-lg mx-auto">
+          Start browsing our curated setups for inspiration, or dive into our gear reviews to find
+          the perfect pieces for your desk.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-4">
+          <a
+            href="/setups"
+            class="inline-flex items-center px-6 py-3 rounded-lg bg-volt text-void font-display font-semibold text-sm hover:bg-volt-dim transition-colors"
+          >
+            Browse Setups
+          </a>
+          <a
+            href="/blog/complete-desk-setup-starter-guide"
+            class="inline-flex items-center px-6 py-3 rounded-lg border border-border text-text-primary font-display font-semibold text-sm hover:border-volt/30 hover:text-volt transition-all"
+          >
+            Read the Starter Guide
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

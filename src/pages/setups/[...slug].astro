@@ -1,0 +1,31 @@
+---
+import SetupLayout from '../../layouts/SetupLayout.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const setups = await getCollection('setups');
+  return setups.map((setup) => ({
+    params: { slug: setup.slug },
+    props: setup,
+  }));
+}
+
+const setup = Astro.props;
+const { Content } = await setup.render();
+---
+
+<SetupLayout
+  title={setup.data.title}
+  description={setup.data.description}
+  heroImage={setup.data.heroImage}
+  style={setup.data.style}
+  budget={setup.data.budget}
+  estimatedCostAUD={setup.data.estimatedCostAUD}
+  source={setup.data.source}
+  sourceUrl={setup.data.sourceUrl}
+  sourceAuthor={setup.data.sourceAuthor}
+  products={setup.data.products}
+  date={setup.data.date}
+>
+  <Content />
+</SetupLayout>

@@ -1,0 +1,100 @@
+---
+const navLinks = [
+  { href: '/setups', label: 'Setups' },
+  { href: '/gear', label: 'Gear' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/about', label: 'About' },
+];
+---
+
+<nav
+  id="main-nav"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-0 font-display text-xl font-bold tracking-tight">
+        <span class="text-text-primary">DESK</span>
+        <span class="text-volt">ADDICTION</span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-8">
+        {
+          navLinks.map((link) => (
+            <a
+              href={link.href}
+              class="text-text-secondary hover:text-volt transition-colors duration-200 font-body text-sm font-medium uppercase tracking-wider"
+            >
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+
+      <!-- Mobile Hamburger -->
+      <button
+        id="mobile-menu-btn"
+        class="md:hidden flex flex-col gap-1.5 p-2"
+        aria-label="Toggle menu"
+      >
+        <span class="block w-6 h-0.5 bg-text-primary transition-all duration-300" id="bar1"
+        ></span>
+        <span class="block w-6 h-0.5 bg-text-primary transition-all duration-300" id="bar2"
+        ></span>
+        <span class="block w-6 h-0.5 bg-text-primary transition-all duration-300" id="bar3"
+        ></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div
+    id="mobile-menu"
+    class="md:hidden hidden bg-surface/95 backdrop-blur-lg border-t border-border"
+  >
+    <div class="px-4 py-4 space-y-3">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="block text-text-secondary hover:text-volt transition-colors duration-200 font-body text-base py-2"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</nav>
+
+<script>
+  // Scroll effect
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      nav?.classList.add('bg-void/90', 'backdrop-blur-lg', 'border-b', 'border-border');
+      nav?.classList.remove('bg-transparent');
+    } else {
+      nav?.classList.remove('bg-void/90', 'backdrop-blur-lg', 'border-b', 'border-border');
+      nav?.classList.add('bg-transparent');
+    }
+  });
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const bar1 = document.getElementById('bar1');
+  const bar2 = document.getElementById('bar2');
+  const bar3 = document.getElementById('bar3');
+
+  menuBtn?.addEventListener('click', () => {
+    mobileMenu?.classList.toggle('hidden');
+    bar1?.classList.toggle('rotate-45');
+    bar1?.classList.toggle('translate-y-2');
+    bar2?.classList.toggle('opacity-0');
+    bar3?.classList.toggle('-rotate-45');
+    bar3?.classList.toggle('-translate-y-2');
+  });
+</script>

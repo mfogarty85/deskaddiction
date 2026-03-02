@@ -1,0 +1,53 @@
+---
+interface Props {
+  title: string;
+  slug: string;
+  description: string;
+  heroImage: string;
+  date: Date;
+  category: string;
+}
+
+const { title, slug, description, heroImage, date, category } = Astro.props;
+
+const categoryColours: Record<string, string> = {
+  guides: 'bg-volt/20 text-volt',
+  comparisons: 'bg-ice/20 text-ice',
+  news: 'bg-ember/20 text-ember',
+  tips: 'bg-purple-500/20 text-purple-400',
+};
+
+const badgeClass = categoryColours[category] || 'bg-volt/20 text-volt';
+
+const formattedDate = date.toLocaleDateString('en-AU', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+---
+
+<a
+  href={`/blog/${slug}`}
+  class="group block bg-surface border border-border rounded-xl overflow-hidden hover:border-volt/30 hover:shadow-[0_0_30px_rgba(200,255,0,0.1)] transition-all duration-300"
+>
+  <div class="relative overflow-hidden aspect-video">
+    <img
+      src={heroImage}
+      alt={title}
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+      loading="lazy"
+    />
+    <div class="absolute top-3 left-3">
+      <span class={`text-xs font-medium px-2 py-1 rounded-full ${badgeClass} capitalize`}>
+        {category}
+      </span>
+    </div>
+  </div>
+  <div class="p-5">
+    <p class="text-text-dim text-xs mb-2">{formattedDate}</p>
+    <h3 class="font-display font-semibold text-text-primary text-base leading-tight mb-2 group-hover:text-volt transition-colors">
+      {title}
+    </h3>
+    <p class="text-text-secondary text-sm line-clamp-2">{description}</p>
+  </div>
+</a>

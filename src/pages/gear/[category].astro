@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import { getCollection } from 'astro:content';
+
+const validCategories = [
+  'monitors', 'keyboards', 'mice', 'desks', 'chairs',
+  'lighting', 'audio', 'webcams', 'accessories', 'cables-management', 'decor',
+];
+
+export async function getStaticPaths() {
+  const allGear = await getCollection('gear');
+  const categories = [...new Set(allGear.map((g) => g.data.category))];
+
+  return categories.map((category) => ({
+    params: { category },
+    props: {
+      category,
+      items: allGear
+        .filter((g) => g.data.category === category)
+        .sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
+    },
+  }));
+}
+
+const { category, items } = Astro.props;
+const categoryTitle = category.charAt(0).toUpperCase() + category.slice(1);
+---
+
+<BaseLayout
+  title={`${categoryTitle} Reviews`}
+  description={`Reviews and recommendations for the best ${category} for your desk setup. All prices in AUD.`}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-4">
+      <a href="/gear" class="text-text-dim hover:text-volt text-sm transition-colors">
+        &larr; All Gear
+      </a>
+    </div>
+    <div class="mb-10">
+      <h1 class="font-display text-3xl md:text-4xl font-bold text-text-primary capitalize">
+        {categoryTitle}
+      </h1>
+      <p class="mt-3 text-text-secondary text-lg">
+        {items.length} {items.length === 1 ? 'review' : 'reviews'}
+      </p>
+    </div>
+
+    <ProductGrid items={items} />
+  </div>
+</BaseLayout>
