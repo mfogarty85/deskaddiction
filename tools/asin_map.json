@@ -1,0 +1,133 @@
+{
+  "_comment": "Manual mapping of common desk products to Amazon AU ASINs. Prices in AUD, approximate.",
+
+  "keyboards": {
+    "keychron k2": { "asin": "B0BF65KYFM", "price": 149, "category": "keyboards", "name": "Keychron K2 Pro" },
+    "keychron k2 pro": { "asin": "B0BF65KYFM", "price": 149, "category": "keyboards", "name": "Keychron K2 Pro" },
+    "keychron k8": { "asin": "B0BF62X9GY", "price": 139, "category": "keyboards", "name": "Keychron K8 Pro" },
+    "keychron k8 pro": { "asin": "B0BF62X9GY", "price": 139, "category": "keyboards", "name": "Keychron K8 Pro" },
+    "keychron q1": { "asin": "B0BK9SXQJY", "price": 259, "category": "keyboards", "name": "Keychron Q1 Pro" },
+    "keychron q1 pro": { "asin": "B0BK9SXQJY", "price": 259, "category": "keyboards", "name": "Keychron Q1 Pro" },
+    "keychron v1": { "asin": "B0BW2GD5NX", "price": 99, "category": "keyboards", "name": "Keychron V1" },
+    "logitech mx keys": { "asin": "B0C2T1SVBX", "price": 169, "category": "keyboards", "name": "Logitech MX Keys S" },
+    "logitech mx keys s": { "asin": "B0C2T1SVBX", "price": 169, "category": "keyboards", "name": "Logitech MX Keys S" },
+    "logitech ergo k860": { "asin": "B07ZWK2TQT", "price": 179, "category": "keyboards", "name": "Logitech ERGO K860" },
+    "logitech k860": { "asin": "B07ZWK2TQT", "price": 179, "category": "keyboards", "name": "Logitech ERGO K860" },
+    "corsair k70": { "asin": "B09NCLR4PH", "price": 229, "category": "keyboards", "name": "Corsair K70 RGB PRO" },
+    "royal kludge rk84": { "asin": "B0B93GFKRR", "price": 79, "category": "keyboards", "name": "Royal Kludge RK84" },
+    "rk84": { "asin": "B0B93GFKRR", "price": 79, "category": "keyboards", "name": "Royal Kludge RK84" },
+    "apple magic keyboard": { "asin": "B09V3KXJPB", "price": 199, "category": "keyboards", "name": "Apple Magic Keyboard" }
+  },
+
+  "mice": {
+    "logitech mx master 3s": { "asin": "B0B11LJ69K", "price": 139, "category": "mice", "name": "Logitech MX Master 3S" },
+    "mx master 3s": { "asin": "B0B11LJ69K", "price": 139, "category": "mice", "name": "Logitech MX Master 3S" },
+    "mx master 3": { "asin": "B0B11LJ69K", "price": 139, "category": "mice", "name": "Logitech MX Master 3S" },
+    "mx master": { "asin": "B0B11LJ69K", "price": 139, "category": "mice", "name": "Logitech MX Master 3S" },
+    "logitech mx vertical": { "asin": "B07FNJB8TT", "price": 119, "category": "mice", "name": "Logitech MX Vertical" },
+    "logitech g502": { "asin": "B0CJD3TG9P", "price": 119, "category": "mice", "name": "Logitech G502 X Lightspeed" },
+    "g502": { "asin": "B0CJD3TG9P", "price": 119, "category": "mice", "name": "Logitech G502 X Lightspeed" },
+    "logitech g pro": { "asin": "B0CKZ1K1W2", "price": 239, "category": "mice", "name": "Logitech G Pro X Superlight 2" },
+    "g pro x superlight": { "asin": "B0CKZ1K1W2", "price": 239, "category": "mice", "name": "Logitech G Pro X Superlight 2" },
+    "logitech g305": { "asin": "B07CMS5Q6P", "price": 59, "category": "mice", "name": "Logitech G305 Lightspeed" },
+    "razer viper": { "asin": "B0CY64MMQF", "price": 199, "category": "mice", "name": "Razer Viper V3 Pro" },
+    "razer deathadder": { "asin": "B09JFN42WR", "price": 79, "category": "mice", "name": "Razer DeathAdder V3" },
+    "apple magic mouse": { "asin": "B09V3GZD5Q", "price": 129, "category": "mice", "name": "Apple Magic Mouse" },
+    "pulsar x2": { "asin": "B0C9Z4HXJK", "price": 149, "category": "mice", "name": "Pulsar X2 Wireless" }
+  },
+
+  "monitors": {
+    "lg 27up850": { "asin": "B09BP3LG2N", "price": 449, "category": "monitors", "name": "LG 27UP850N-W 27\" 4K" },
+    "lg 27up850n": { "asin": "B09BP3LG2N", "price": 449, "category": "monitors", "name": "LG 27UP850N-W 27\" 4K" },
+    "samsung odyssey g7": { "asin": "B088HJ4VQK", "price": 699, "category": "monitors", "name": "Samsung Odyssey G7 32\"" },
+    "odyssey g7": { "asin": "B088HJ4VQK", "price": 699, "category": "monitors", "name": "Samsung Odyssey G7 32\"" },
+    "samsung g9": { "asin": "B0BTPMZ37F", "price": 1499, "category": "monitors", "name": "Samsung Odyssey G9 49\" Ultrawide" },
+    "odyssey g9": { "asin": "B0BTPMZ37F", "price": 1499, "category": "monitors", "name": "Samsung Odyssey G9 49\" Ultrawide" },
+    "dell u2723qe": { "asin": "B09TQZP9CL", "price": 649, "category": "monitors", "name": "Dell U2723QE 27\" 4K" },
+    "dell u3423we": { "asin": "B09TQZP9CL", "price": 849, "category": "monitors", "name": "Dell U3423WE 34\" Ultrawide" },
+    "dell s2722qc": { "asin": "B09DTDRJWP", "price": 399, "category": "monitors", "name": "Dell S2722QC 27\" 4K" },
+    "aoc 24g2": { "asin": "B0B8KKQZCP", "price": 199, "category": "monitors", "name": "AOC 24G2SP 24\" 165Hz" },
+    "aoc 24g2sp": { "asin": "B0B8KKQZCP", "price": 199, "category": "monitors", "name": "AOC 24G2SP 24\" 165Hz" },
+    "lg 27gp850": { "asin": "B09M8XHGP8", "price": 499, "category": "monitors", "name": "LG 27GP850-B 27\" 165Hz" },
+    "lg 34wn80c": { "asin": "B086XLLG28", "price": 699, "category": "monitors", "name": "LG 34WN80C 34\" Ultrawide" },
+    "asus pg27aqdm": { "asin": "B0C3L4RLYF", "price": 1299, "category": "monitors", "name": "ASUS ROG PG27AQDM 27\" OLED" },
+    "apple studio display": { "asin": "B09V3GZ5YC", "price": 2499, "category": "monitors", "name": "Apple Studio Display" },
+    "gigabyte m27u": { "asin": "B09VHQ13P4", "price": 499, "category": "monitors", "name": "Gigabyte M27U 27\" 4K 160Hz" }
+  },
+
+  "desks": {
+    "flexispot e7": { "asin": "B08GC3DKXN", "price": 599, "category": "desks", "name": "FlexiSpot E7 Standing Desk" },
+    "flexispot": { "asin": "B08GC3DKXN", "price": 599, "category": "desks", "name": "FlexiSpot E7 Standing Desk" },
+    "ikea bekant": { "asin": "B07DFMZQBB", "price": 499, "category": "desks", "name": "IKEA BEKANT Desk 160x80cm" },
+    "bekant": { "asin": "B07DFMZQBB", "price": 499, "category": "desks", "name": "IKEA BEKANT Desk 160x80cm" },
+    "ikea lagkapten": { "asin": "B09KXMFSGP", "price": 89, "category": "desks", "name": "IKEA LAGKAPTEN/ADILS 140cm" },
+    "lagkapten": { "asin": "B09KXMFSGP", "price": 89, "category": "desks", "name": "IKEA LAGKAPTEN/ADILS 140cm" },
+    "ikea karlby": { "asin": "B09KXMFSGP", "price": 299, "category": "desks", "name": "IKEA KARLBY Countertop 186cm" },
+    "karlby": { "asin": "B09KXMFSGP", "price": 299, "category": "desks", "name": "IKEA KARLBY Countertop 186cm" },
+    "autonomous smartdesk": { "asin": "B08HN5TDY1", "price": 699, "category": "desks", "name": "Autonomous SmartDesk Pro" },
+    "uplift desk": { "asin": "B0BLZMT5MN", "price": 899, "category": "desks", "name": "UPLIFT V2 Standing Desk" }
+  },
+
+  "chairs": {
+    "secretlab titan": { "asin": "B09NRF1PYQ", "price": 649, "category": "chairs", "name": "Secretlab Titan Evo" },
+    "secretlab titan evo": { "asin": "B09NRF1PYQ", "price": 649, "category": "chairs", "name": "Secretlab Titan Evo" },
+    "herman miller aeron": { "asin": "B01N0ZUN1H", "price": 999, "category": "chairs", "name": "Herman Miller Aeron (Remastered)" },
+    "aeron": { "asin": "B01N0ZUN1H", "price": 999, "category": "chairs", "name": "Herman Miller Aeron (Remastered)" },
+    "herman miller embody": { "asin": "B01MQUO6JB", "price": 2495, "category": "chairs", "name": "Herman Miller Embody" },
+    "embody": { "asin": "B01MQUO6JB", "price": 2495, "category": "chairs", "name": "Herman Miller Embody" },
+    "steelcase leap": { "asin": "B006H1QYBA", "price": 1899, "category": "chairs", "name": "Steelcase Leap V2" },
+    "steelcase leap v2": { "asin": "B006H1QYBA", "price": 1899, "category": "chairs", "name": "Steelcase Leap V2" },
+    "ikea markus": { "asin": "B00GD6N3KQ", "price": 349, "category": "chairs", "name": "IKEA MARKUS Office Chair" }
+  },
+
+  "lighting": {
+    "benq screenbar": { "asin": "B08WT889V3", "price": 239, "category": "lighting", "name": "BenQ ScreenBar Halo" },
+    "benq screenbar halo": { "asin": "B08WT889V3", "price": 239, "category": "lighting", "name": "BenQ ScreenBar Halo" },
+    "screenbar": { "asin": "B08WT889V3", "price": 239, "category": "lighting", "name": "BenQ ScreenBar Halo" },
+    "benq screenbar plus": { "asin": "B076VNFZJG", "price": 179, "category": "lighting", "name": "BenQ ScreenBar Plus" },
+    "elgato key light": { "asin": "B07L755X9G", "price": 299, "category": "lighting", "name": "Elgato Key Light" },
+    "elgato key light mini": { "asin": "B09Y2LR7TZ", "price": 119, "category": "lighting", "name": "Elgato Key Light Mini" },
+    "govee led strip": { "asin": "B09B7NQ5Y1", "price": 59, "category": "lighting", "name": "Govee RGBIC LED Strip 10m" },
+    "philips hue play bar": { "asin": "B07GXB3S7Z", "price": 99, "category": "lighting", "name": "Philips Hue Play Light Bar" },
+    "baseus desk lamp": { "asin": "B08HCBQQHG", "price": 39, "category": "lighting", "name": "Baseus LED Desk Lamp" }
+  },
+
+  "audio": {
+    "rode nt-usb mini": { "asin": "B084P1CXFD", "price": 149, "category": "audio", "name": "Rode NT-USB Mini" },
+    "rode nt-usb": { "asin": "B00KQPGRRE", "price": 229, "category": "audio", "name": "Rode NT-USB" },
+    "rode ntg5": { "asin": "B07WM65GTF", "price": 699, "category": "audio", "name": "Rode NTG5" },
+    "blue yeti": { "asin": "B002VA464S", "price": 159, "category": "audio", "name": "Blue Yeti USB Microphone" },
+    "blue yeti nano": { "asin": "B07DV2VJR5", "price": 129, "category": "audio", "name": "Blue Yeti Nano" },
+    "elgato wave 3": { "asin": "B088P5H3YL", "price": 219, "category": "audio", "name": "Elgato Wave:3" },
+    "sony wh-1000xm5": { "asin": "B09XS7JWHH", "price": 449, "category": "audio", "name": "Sony WH-1000XM5" },
+    "sony xm5": { "asin": "B09XS7JWHH", "price": 449, "category": "audio", "name": "Sony WH-1000XM5" },
+    "sony wh-1000xm4": { "asin": "B0863TXGM3", "price": 349, "category": "audio", "name": "Sony WH-1000XM4" },
+    "bose 700": { "asin": "B07Q9MJKBV", "price": 399, "category": "audio", "name": "Bose 700 Headphones" },
+    "bose qc45": { "asin": "B098FKXT8L", "price": 329, "category": "audio", "name": "Bose QuietComfort 45" },
+    "airpods max": { "asin": "B08PZHYWJS", "price": 899, "category": "audio", "name": "Apple AirPods Max" },
+    "airpods pro": { "asin": "B0CHWRXH8B", "price": 399, "category": "audio", "name": "Apple AirPods Pro 2" },
+    "audioengine a2+": { "asin": "B010OIVSDA", "price": 399, "category": "audio", "name": "Audioengine A2+ Speakers" },
+    "audioengine a5+": { "asin": "B005OA3BSY", "price": 699, "category": "audio", "name": "Audioengine A5+ Speakers" }
+  },
+
+  "webcams": {
+    "logitech c920": { "asin": "B006JH8T3S", "price": 99, "category": "webcams", "name": "Logitech C920 HD Pro" },
+    "logitech c922": { "asin": "B01LXCDPPK", "price": 119, "category": "webcams", "name": "Logitech C922 Pro Stream" },
+    "logitech brio": { "asin": "B0C63GKNTG", "price": 299, "category": "webcams", "name": "Logitech Brio 4K" },
+    "elgato facecam": { "asin": "B0CPJSHZSY", "price": 249, "category": "webcams", "name": "Elgato Facecam MK.2" },
+    "opal c1": { "asin": "B0CXMQSBXG", "price": 349, "category": "webcams", "name": "Opal C1 Webcam" }
+  },
+
+  "accessories": {
+    "desk mat": { "asin": "B0B3WZ8TXK", "price": 29, "category": "accessories", "name": "Large Desk Mat 90x40cm" },
+    "monitor arm": { "asin": "B07T5SY43L", "price": 49, "category": "accessories", "name": "ErGear Single Monitor Arm" },
+    "dual monitor arm": { "asin": "B082852GGC", "price": 79, "category": "accessories", "name": "ErGear Dual Monitor Arm" },
+    "cable management tray": { "asin": "B07GLZZ67N", "price": 25, "category": "accessories", "name": "Under-Desk Cable Management Tray" },
+    "usb-c hub": { "asin": "B07WPTG6NG", "price": 59, "category": "accessories", "name": "Anker USB-C Hub 7-in-1" },
+    "thunderbolt dock": { "asin": "B08HR3T837", "price": 299, "category": "accessories", "name": "CalDigit TS4 Thunderbolt Dock" },
+    "headphone stand": { "asin": "B07S6LM32S", "price": 19, "category": "accessories", "name": "Headphone Stand Aluminium" },
+    "wrist rest": { "asin": "B07MSBC19S", "price": 25, "category": "accessories", "name": "Keyboard Wrist Rest (Wood)" },
+    "footrest": { "asin": "B0195V9L38", "price": 49, "category": "accessories", "name": "Ergonomic Foot Rest" },
+    "anti-fatigue mat": { "asin": "B07GCKQD17", "price": 49, "category": "accessories", "name": "Anti-Fatigue Standing Mat" }
+  }
+}
