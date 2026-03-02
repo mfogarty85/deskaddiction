@@ -196,7 +196,7 @@ Visual style:
 3. SEOHead.astro — Props: title, description, image, url. Meta tags, Open Graph, Twitter cards, JSON-LD
 4. SetupCard.astro — Image with hover zoom, title overlay, style badge, budget badge, volt glow on hover
 5. GearCard.astro — Product image, name, category badge, price in AUD (volt), star rating, "View on Amazon" CTA
-6. AffiliateLink.astro — Props: asin, text. Generates https://www.amazon.com.au/dp/{asin}?tag=deskaddiction-22, opens new tab, rel="nofollow sponsored"
+6. AffiliateLink.astro — Props: asin, text. Generates https://www.amazon.com.au/dp/{asin}?tag=deskaddicti01-22, opens new tab, rel="nofollow sponsored"
 7. ProductGrid.astro — Responsive grid of GearCards
 8. SetupGallery.astro — Grid of SetupCards with client-side tag filtering
 9. BlogCard.astro — Thumbnail, title, excerpt, date, category badge
@@ -257,7 +257,7 @@ Each 400-600 words with inline affiliate product mentions. Australian English.
 ## UTILITIES
 
 ### src/utils/affiliate.ts:
-- AMAZON_AU_TAG constant = 'deskaddiction-22'
+- AMAZON_AU_TAG constant = 'deskaddicti01-22'
 - buildAmazonUrl(asin) function
 - Export both
 
@@ -273,7 +273,7 @@ Each 400-600 words with inline affiliate product mentions. Australian English.
 
 ## IMPORTANT NOTES
 - Use placeholder images (via https://placehold.co/800x600/141419/c8ff00?text=Setup+Name or similar) since we don't have real photos yet
-- All Amazon links use tag=deskaddiction-22
+- All Amazon links use tag=deskaddicti01-22
 - The affiliate disclaimer must appear in the footer on every page
 - Make sure all pages are fully functional and connected — clicking through nav, cards, links should all work
 - Run `npm install` after creating package.json
@@ -446,16 +446,16 @@ You need a live site before applying (which you now have!).
    - Website: `https://deskaddiction.com`
    - Describe your site: "Product review and recommendation site focused on desk setups, home office gear, and workspace accessories for Australian consumers"
    - Traffic methods: SEO, social media
-4. Choose your tracking ID — try to get `deskaddiction-22` (Amazon adds the `-22` suffix)
+4. Choose your tracking ID — try to get `deskaddicti01-22` (Amazon adds the `-22` suffix)
 5. They may ask for tax information
 
 ### Step 7.2 — Update your affiliate tag
 
-If your tag ends up different from `deskaddiction-22`, you'll need to update it in the code:
+If your tag ends up different from `deskaddicti01-22`, you'll need to update it in the code:
 
 1. Open VS Code
 2. Press `Ctrl + Shift + H` (Find and Replace across all files)
-3. Find: `deskaddiction-22`
+3. Find: `deskaddicti01-22`
 4. Replace with: `your-actual-tag-22`
 5. Click **Replace All**
 6. Then push the change:
@@ -646,8 +646,8 @@ Quality standards:
 | Add a blog post | New `.md` file in `src/content/blog/` |
 | Deploy changes | Just `git push` — Cloudflare auto-deploys |
 | Use Claude Code | `cd ~/projects/deskaddiction && claude` |
-| Affiliate tag | `deskaddiction-22` |
-| Amazon link format | `amazon.com.au/dp/{ASIN}?tag=deskaddiction-22` |
+| Affiliate tag | `deskaddicti01-22` |
+| Amazon link format | `amazon.com.au/dp/{ASIN}?tag=deskaddicti01-22` |
 | Scrape Reddit | `cd tools && python reddit_scraper.py` |
 | Generate content | `cd tools && python content_generator.py` |
 | Check site status | `https://dash.cloudflare.com` → Pages |

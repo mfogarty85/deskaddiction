@@ -623,7 +623,7 @@ COMPONENTS:
    - "View on Amazon" CTA button (volt bg, dark text)
 
 6. `AffiliateLink.astro` — Props: asin, text, class
-   - Generates Amazon AU affiliate URL: https://www.amazon.com.au/dp/{asin}?tag=deskaddiction-22
+   - Generates Amazon AU affiliate URL: https://www.amazon.com.au/dp/{asin}?tag=deskaddicti01-22
    - Opens in new tab, rel="nofollow sponsored"
    - Default styled as volt button
 
@@ -842,7 +842,7 @@ Include 30+ common desk setup products with real Amazon AU ASINs.
 Create the affiliate link utility for DeskAddiction:
 
 1. `src/utils/affiliate.ts`:
-   - AMAZON_AU_TAG = 'deskaddiction-22' (or your actual tag)
+   - AMAZON_AU_TAG = 'deskaddicti01-22' (or your actual tag)
    - buildAmazonUrl(asin: string): string — returns https://www.amazon.com.au/dp/{asin}?tag={AMAZON_AU_TAG}
    - Exports tag constant for use in components
 
@@ -885,7 +885,7 @@ Create the affiliate link utility for DeskAddiction:
 
 ```
 SITE_URL=https://deskaddiction.com
-AMAZON_AU_TAG=deskaddiction-22
+AMAZON_AU_TAG=deskaddicti01-22
 ```
 
 ---
@@ -933,8 +933,8 @@ AMAZON_AU_TAG=deskaddiction-22
 
 ### Amazon Associates AU Notes
 
-- Tag format: `deskaddiction-22` (apply at https://affiliate-program.amazon.com.au)
-- Link format: `https://www.amazon.com.au/dp/{ASIN}?tag=deskaddiction-22`
+- Tag format: `deskaddicti01-22` (apply at https://affiliate-program.amazon.com.au)
+- Link format: `https://www.amazon.com.au/dp/{ASIN}?tag=deskaddicti01-22`
 - Cookie duration: 24 hours
 - Commission rates vary by category (typically 1-10%)
 - Must disclose affiliate relationship on every page with links
@@ -990,8 +990,8 @@ Monthly:
 | Framework | Astro 4.x |
 | Styling | Tailwind CSS 3.x |
 | Affiliate Program | Amazon Associates AU |
-| Affiliate Tag | deskaddiction-22 |
-| Link Format | `amazon.com.au/dp/{ASIN}?tag=deskaddiction-22` |
+| Affiliate Tag | deskaddicti01-22 |
+| Link Format | `amazon.com.au/dp/{ASIN}?tag=deskaddicti01-22` |
 | Primary Accent | #c8ff00 (volt/electric lime) |
 | Target Audience | Australians building desk setups |
 | Content Sources | Reddit, Instagram, Original |
